@@ -21,7 +21,11 @@
 
       // Debounce re-renders to avoid thrashing during rapid edits
       this._scheduleRender = VM.util.debounce(() => {
-        if (!this._composing) this.render();
+        if (this._composing) return;
+        // Skip re-render if user is actively typing in a title
+        const active = document.activeElement;
+        if (active && active.classList.contains('outliner__title') && this.container.contains(active)) return;
+        this.render();
       }, 30);
       store.addEventListener('change', (e) => {
         // Immediate render for structural changes, debounced for updates
@@ -36,6 +40,8 @@
 
     render() {
       this._rowMap.clear();
+      const scrollParent = this.container.parentElement;
+      const savedScroll = scrollParent ? scrollParent.scrollTop : 0;
       this.container.innerHTML = '';
 
       const roots = NM.getRootNodes(this.store);
@@ -53,6 +59,8 @@
         const row = this._rowMap.get(this.selectedId);
         if (row) row.classList.add('outliner__row--selected');
       }
+
+      if (scrollParent) scrollParent.scrollTop = savedScroll;
     }
 
     _renderEmpty() {
@@ -202,7 +210,10 @@
       const row = this._rowMap.get(nodeId);
       if (row) {
         const title = row.querySelector('.outliner__title');
-        if (title) title.focus();
+        if (title) {
+          title.focus({ preventScroll: true });
+          title.scrollIntoView({ block: 'nearest' });
+        }
       }
     }
 

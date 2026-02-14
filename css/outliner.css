@@ -7,8 +7,6 @@
 /* ── Tree Node ── */
 .outliner__node {
   user-select: none;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 30px;
 }
 
 .outliner__row {

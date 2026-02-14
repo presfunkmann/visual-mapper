@@ -39,22 +39,14 @@
     }
 
     render() {
+      const scrollParent = this.container.parentElement;
+      const savedVerticalScroll = scrollParent ? scrollParent.scrollTop : 0;
+      const oldBoard = this.container.querySelector('.board');
+      const savedHorizontalScroll = oldBoard ? oldBoard.scrollLeft : 0;
+
       this.container.innerHTML = '';
 
-      const columns = this.rootNodeId
-        ? NM.getChildren(this.store, this.rootNodeId)
-        : NM.getRootNodes(this.store);
-
-      if (columns.length === 0) {
-        this.container.appendChild(
-          el('div', { className: 'board__empty' }, 'No nodes to display. Create nodes in the Outliner first.')
-        );
-        return;
-      }
-
-      const board = el('div', { className: 'board' });
-
-      // Navigation breadcrumb
+      // Navigation breadcrumb — rendered before empty check so back button is always available
       if (this.rootNodeId) {
         const rootNode = this.store.getNode(this.rootNodeId);
         const nav = el('div', {
@@ -76,11 +68,41 @@
         this.container.style.paddingTop = '';
       }
 
+      const columns = this.rootNodeId
+        ? NM.getChildren(this.store, this.rootNodeId)
+        : NM.getRootNodes(this.store);
+
+      if (columns.length === 0) {
+        const emptyEl = el('div', { className: 'board__empty' },
+          this.rootNodeId
+            ? 'No child nodes yet.'
+            : 'No nodes to display. Create nodes in the Outliner first.'
+        );
+        if (this.rootNodeId) {
+          const addBtn = el('button', {
+            className: 'board__add-card',
+            style: { marginTop: '12px' },
+            onClick: () => {
+              const order = NM.getNextOrder(this.store, this.rootNodeId);
+              this.store.addNode({ parentId: this.rootNodeId, order });
+            }
+          }, '+ Add card');
+          emptyEl.appendChild(addBtn);
+        }
+        this.container.appendChild(emptyEl);
+        return;
+      }
+
+      const board = el('div', { className: 'board' });
+
       for (const col of columns) {
         board.appendChild(this._renderColumn(col));
       }
 
       this.container.appendChild(board);
+
+      board.scrollLeft = savedHorizontalScroll;
+      if (scrollParent) scrollParent.scrollTop = savedVerticalScroll;
     }
 
     _renderColumn(colNode) {
