@@ -1,0 +1,196 @@
+/* ── Outliner Container ── */
+.outliner {
+  padding: 8px 0;
+  min-height: 100%;
+}
+
+/* ── Tree Node ── */
+.outliner__node {
+  user-select: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 30px;
+}
+
+.outliner__row {
+  display: flex;
+  align-items: center;
+  padding: 2px 8px 2px 0;
+  min-height: 30px;
+  cursor: default;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.outliner__row:hover {
+  background: var(--bg-hover);
+}
+
+.outliner__row--selected {
+  background: var(--bg-selection);
+}
+
+.outliner__row--selected:hover {
+  background: var(--bg-selection);
+}
+
+.outliner__row--focused {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.outliner__row--drag-over {
+  background: var(--accent-light);
+}
+
+/* ── Indent + Toggle ── */
+.outliner__indent {
+  flex-shrink: 0;
+}
+
+.outliner__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  font-size: 10px;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.outliner__toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.outliner__toggle--expanded {
+  transform: rotate(90deg);
+}
+
+.outliner__toggle--hidden {
+  visibility: hidden;
+}
+
+/* ── Bullet ── */
+.outliner__bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  flex-shrink: 0;
+  margin: 0 6px;
+}
+
+.outliner__bullet--has-children {
+  background: var(--text-secondary);
+}
+
+.outliner__bullet--colored {
+  /* Set via inline style: background-color */
+}
+
+/* ── Title ── */
+.outliner__title {
+  flex: 1;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  outline: none;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  background: transparent;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.outliner__title:focus {
+  border-color: var(--accent);
+  background: var(--bg-primary);
+}
+
+.outliner__title--placeholder:empty::before {
+  content: "Untitled";
+  color: var(--text-tertiary);
+}
+
+/* ── Status / Tag badges ── */
+.outliner__badges {
+  display: flex;
+  gap: 4px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.outliner__badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ── Children Container ── */
+.outliner__children {
+  /* Indentation handled via padding-left on indent spacer */
+}
+
+.outliner__children--collapsed {
+  display: none;
+}
+
+/* ── Drop Indicator ── */
+.outliner__drop-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 50;
+  display: none;
+}
+
+/* ── Empty State ── */
+.outliner__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text-tertiary);
+  text-align: center;
+  gap: 12px;
+}
+
+.outliner__empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.outliner__empty-hint {
+  font-size: 13px;
+}
+
+/* ── Node count in children ── */
+.outliner__child-count {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-left: 4px;
+}
+
+/* ── Search Highlight ── */
+.outliner__highlight {
+  background: var(--warning);
+  color: var(--text-inverse);
+  border-radius: 2px;
+  padding: 0 1px;
+}

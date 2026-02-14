@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Mapper</title>
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/outliner.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/canvas.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <span class="topbar__title">Visual Mapper</span>
+
+      <div class="topbar__search">
+        <input type="text" id="search-input" placeholder="Search..." aria-label="Search nodes">
+        <kbd>/</kbd>
+      </div>
+
+      <div class="topbar__views">
+        <button class="topbar__view-btn topbar__view-btn--active" data-view="outliner">Outliner</button>
+        <button class="topbar__view-btn" data-view="board">Board</button>
+        <button class="topbar__view-btn" data-view="canvas">Canvas</button>
+      </div>
+
+      <button class="topbar__btn" id="file-open" title="Open file">&#128194;</button>
+      <button class="topbar__btn" id="file-save" title="Save as JSON">&#128190;</button>
+      <button class="topbar__btn" id="file-export-md" title="Export as Markdown">&#128196;</button>
+      <button class="topbar__btn" id="theme-toggle" title="Toggle theme">&#9790;</button>
+      <button class="topbar__btn" id="help-btn" title="Keyboard shortcuts">?</button>
+      <button class="topbar__btn" id="sidebar-toggle" title="Toggle sidebar">&#9776;</button>
+    </header>
+
+    <!-- Main Area -->
+    <div class="main">
+      <div class="main__content" id="main-content">
+        <!-- Views rendered here by JS -->
+      </div>
+      <aside class="sidebar" id="sidebar">
+        <!-- Sidebar content rendered by JS -->
+      </aside>
+    </div>
+  </div>
+
+  <!-- Scripts in dependency order -->
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/node-model.js"></script>
+  <script src="js/persistence.js"></script>
+  <script src="js/undo.js"></script>
+  <script src="js/outliner-view.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/drag-drop.js"></script>
+  <script src="js/board-view.js"></script>
+  <script src="js/canvas-view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

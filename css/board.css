@@ -1,0 +1,171 @@
+/* ── Board View ── */
+.board {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  overflow-x: auto;
+  height: 100%;
+  align-items: flex-start;
+}
+
+.board__column {
+  flex: 0 0 280px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.board__column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.board__column-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  background: var(--bg-tertiary);
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+.board__cards {
+  padding: 8px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.board__card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.board__card:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-sm);
+}
+
+.board__card--selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.board__card--dragging {
+  opacity: 0.5;
+}
+
+.board__card-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.board__card-meta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.board__card-badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.board__card-children {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.board__card-children-list {
+  padding-left: 12px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 6px;
+}
+
+.board__card-children-list .board__card-children-list {
+  padding-left: 14px;
+  margin-top: 4px;
+  border-top: none;
+  padding-top: 0;
+}
+
+.board__card-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 2px 0;
+}
+
+.board__card-child-bullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.board__card-child-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.board__column--drop-target {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.board__add-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin: 4px 8px 8px;
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  font-size: 13px;
+  cursor: pointer;
+  background: none;
+  width: calc(100% - 16px);
+  transition: all var(--transition-fast);
+}
+
+.board__add-card:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.board__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  padding: 40px;
+  text-align: center;
+}
