@@ -40,6 +40,19 @@
   stroke-width: 3;
 }
 
+.canvas__connection--hierarchy {
+  stroke-width: 1.5;
+  stroke: var(--text-tertiary);
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: default;
+}
+
+.canvas__connection--hierarchy:hover {
+  stroke: var(--text-tertiary);
+  stroke-width: 1.5;
+}
+
 .canvas__connection--selected {
   stroke: var(--accent);
   stroke-width: 2.5;

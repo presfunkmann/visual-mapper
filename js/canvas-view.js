@@ -184,21 +184,55 @@
     }
 
     _autoPositionNodes(nodes) {
-      let nextX = 50;
-      let nextY = 50;
-      const spacing = 200;
-      const colSize = 5;
+      // Check if any nodes need positioning
+      const needsLayout = nodes.some(n => n.canvasX == null || n.canvasY == null);
+      if (!needsLayout) return;
 
-      for (const node of nodes) {
-        if (node.canvasX == null || node.canvasY == null) {
-          node.canvasX = nextX;
-          node.canvasY = nextY;
-          nextY += 80;
-          if (nextY > colSize * 80 + 50) {
-            nextY = 50;
-            nextX += spacing;
-          }
+      const H_SPACING = 220;
+      const V_SPACING = 70;
+      const START_X = 50;
+      const START_Y = 50;
+
+      // Build set of nodes that need positioning
+      const unpositioned = new Set(
+        nodes.filter(n => n.canvasX == null || n.canvasY == null).map(n => n.id)
+      );
+      if (unpositioned.size === 0) return;
+
+      // Find root nodes (no parentId, or parent not in the store)
+      const roots = nodes.filter(n => !n.parentId || !this.store.getNode(n.parentId));
+
+      let yOffset = START_Y;
+
+      const layoutSubtree = (node, depth) => {
+        const children = NM.getChildren(this.store, node.id)
+          .filter(c => unpositioned.has(c.id));
+
+        if (unpositioned.has(node.id)) {
+          node.canvasX = START_X + depth * H_SPACING;
+          node.canvasY = yOffset;
         }
+
+        if (children.length === 0) {
+          yOffset += V_SPACING;
+          return;
+        }
+
+        // Layout children recursively
+        for (const child of children) {
+          layoutSubtree(child, depth + 1);
+        }
+
+        // Center parent vertically among its children (only if it was unpositioned)
+        if (unpositioned.has(node.id) && children.length > 0) {
+          const firstChild = children[0];
+          const lastChild = children[children.length - 1];
+          node.canvasY = (firstChild.canvasY + lastChild.canvasY) / 2;
+        }
+      };
+
+      for (const root of roots) {
+        layoutSubtree(root, 0);
       }
     }
 
@@ -287,14 +321,44 @@
     }
 
     _renderConnections(nodes) {
+      // Draw hierarchy (parent→child) connections
+      for (const node of nodes) {
+        if (!node.parentId) continue;
+        const parent = this.store.getNode(node.parentId);
+        if (!parent) continue;
+        this._drawHierarchyConnection(parent, node);
+      }
+
+      // Draw manual connections
       for (const node of nodes) {
         for (const targetId of (node.connections || [])) {
           const target = this.store.getNode(targetId);
           if (!target) continue;
-          // Avoid duplicate: only draw if source.id < target.id or it's directional
           this._drawConnection(node, target);
         }
       }
+    }
+
+    _drawHierarchyConnection(parent, child) {
+      const parentEl = this._nodeElements[parent.id];
+      const childEl = this._nodeElements[child.id];
+      const parentW = parentEl ? parentEl.offsetWidth : 140;
+      const parentH = parentEl ? parentEl.offsetHeight : 40;
+      const childH = childEl ? childEl.offsetHeight : 40;
+
+      const sx = (parent.canvasX || 0) + parentW;
+      const sy = (parent.canvasY || 0) + parentH / 2;
+      const tx = (child.canvasX || 0);
+      const ty = (child.canvasY || 0) + childH / 2;
+
+      const dx = Math.abs(tx - sx) * 0.5;
+      const d = `M ${sx} ${sy} C ${sx + dx} ${sy}, ${tx - dx} ${ty}, ${tx} ${ty}`;
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      path.classList.add('canvas__connection', 'canvas__connection--hierarchy');
+
+      this.svg.appendChild(path);
     }
 
     _drawConnection(source, target) {
